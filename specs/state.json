@@ -13,7 +13,7 @@
       "status": "concluida", "branch": "feat/F03-gateway", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/4",
       "latestReport": "specs/features/F03-gateway/reports/20261208T2148Z-8603a11.md", "latestVerdict": "APROVADO" },
     { "id": "F04", "name": "Compra e vitrine", "wave": 2, "path": "specs/features/F04-compra",
-      "status": "planejada", "branch": "feat/F04-compra", "pr": null,
+      "status": "em_implementacao", "branch": "feat/F04-compra", "pr": null,
       "latestReport": null, "latestVerdict": null },
     { "id": "F05", "name": "API de parceiros", "wave": 3, "path": "specs/features/F05-api-parceiros",
       "status": "planejada", "branch": "feat/F05-api-parceiros", "pr": null,
