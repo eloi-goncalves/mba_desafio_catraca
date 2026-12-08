@@ -63,7 +63,7 @@ Se uma versão não instalar no momento da implementação, use a patch mais pr�
 │   ├── seed.ts         seed(pool)
 │   ├── ids.ts          novoId(prefixo)
 │   ├── html.ts         esc(), layout({ titulo, usuario, corpo }), formatarReais(cents), formatarDataHora(date)
-│   └── contas/         senha.ts  sessao.ts  guardas.ts  rotas.ts
+│   └── contas/         tipos.ts (Papel, Usuario)  senha.ts  sessao.ts  guardas.ts  rotas.ts
 └── tests/
     ├── helpers/        banco.ts (prepara o banco de teste) · app.ts (constrói o app e faz login via inject)
     ├── unit/           *.test.ts
@@ -163,6 +163,7 @@ O hash é calculado na hora; se a conta já existe, nada muda. A seed não cria 
 | `POST /entrar` | `email`, `senha` | sucesso: abre a sessão e `303` para `/organizador/eventos` (organizador) ou `/` (participante). Falha: `401` com `<p class="erro">E-mail ou senha inválidos</p>`. |
 | `POST /sair` | — | limpa o cookie e `303 Location: /`. |
 | `GET /organizador` | — | (guardada) `200` com "Área do organizador" e link para `/organizador/eventos`. |
+| `GET /organizador/eventos` | — | (guardada) `200` com o título "Meus eventos" e nenhuma lista: índice provisório, destino do login do organizador. Fica em `src/contas/rotas.ts`; a F02 remove essa rota ao registrar a lista real (registrar as duas derruba a subida com rota duplicada). |
 | `GET /` | — | página inicial com o layout (a F02 a transforma na vitrine). |
 
 O layout (`layout()`) mostra no topo: visitante → links "Entrar" e "Criar conta"; logado → `<span class="usuario">Olá, <nome></span>` e um formulário `POST /sair` com o botão "Sair"; participante → link "Meus ingressos" (`/meus-ingressos`, F04); organizador → link "Meus eventos" (`/organizador/eventos`, F02).
