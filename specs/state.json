@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-08T21:43:52Z",
+  "updatedAt": "2026-12-08T21:49:10Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
@@ -10,8 +10,8 @@
       "status": "planejada", "branch": "feat/F02-eventos", "pr": null,
       "latestReport": null, "latestVerdict": null },
     { "id": "F03", "name": "Gateway simulado", "wave": 1, "path": "specs/features/F03-gateway",
-      "status": "em_avaliacao", "branch": "feat/F03-gateway", "pr": null,
-      "latestReport": null, "latestVerdict": null },
+      "status": "concluida", "branch": "feat/F03-gateway", "pr": null,
+      "latestReport": "specs/features/F03-gateway/reports/20261208T2148Z-8603a11.md", "latestVerdict": "APROVADO" },
     { "id": "F04", "name": "Compra e vitrine", "wave": 2, "path": "specs/features/F04-compra",
       "status": "planejada", "branch": "feat/F04-compra", "pr": null,
       "latestReport": null, "latestVerdict": null },
