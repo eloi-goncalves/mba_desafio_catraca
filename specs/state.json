@@ -1,14 +1,14 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-08T21:49:20Z",
+  "updatedAt": "2026-12-08T22:01:25Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
       "status": "concluida", "branch": "feat/F01-contas", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/3",
       "latestReport": "specs/features/F01-contas/reports/20261208T2135Z-27dfc73.md", "latestVerdict": "APROVADO" },
     { "id": "F02", "name": "Eventos", "wave": 1, "path": "specs/features/F02-eventos",
-      "status": "planejada", "branch": "feat/F02-eventos", "pr": null,
-      "latestReport": null, "latestVerdict": null },
+      "status": "concluida", "branch": "feat/F02-eventos", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/5",
+      "latestReport": "specs/features/F02-eventos/reports/20261208T2200Z-6f2d101.md", "latestVerdict": "APROVADO" },
     { "id": "F03", "name": "Gateway simulado", "wave": 1, "path": "specs/features/F03-gateway",
       "status": "concluida", "branch": "feat/F03-gateway", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/4",
       "latestReport": "specs/features/F03-gateway/reports/20261208T2148Z-8603a11.md", "latestVerdict": "APROVADO" },

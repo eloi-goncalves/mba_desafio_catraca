@@ -104,9 +104,4 @@ export function registrarRotasContas(app: FastifyInstance, pool: Pool): void {
   app.get('/organizador', { preHandler: exigeOrganizador }, async (req, reply) =>
     pagina(req, reply, 200, 'Área do organizador',
       '<h1>Área do organizador</h1><p><a href="/organizador/eventos">Meus eventos</a></p>'));
-
-  // Índice provisório de "Meus eventos" (destino do login do organizador). A F02 remove esta
-  // rota ao registrar a lista real em src/eventos/.
-  app.get('/organizador/eventos', { preHandler: exigeOrganizador }, async (req, reply) =>
-    pagina(req, reply, 200, 'Meus eventos', '<h1>Meus eventos</h1>'));
 }

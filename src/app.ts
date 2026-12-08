@@ -3,10 +3,11 @@ import formbody from '@fastify/formbody';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { lerConfig } from './config.ts';
 import type { Pool } from './db.ts';
-import { layout } from './html.ts';
 import { ehAreaOrganizador, exigeOrganizador } from './contas/guardas.ts';
 import { registrarRotasContas } from './contas/rotas.ts';
 import { carregarUsuario } from './contas/sessao.ts';
+import { registrarRotasOrganizador } from './eventos/rotas-organizador.ts';
+import { registrarRotasVitrine } from './eventos/rotas-vitrine.ts';
 
 export interface OpcoesApp {
   pool: Pool;
@@ -31,14 +32,9 @@ export async function construirApp(o: OpcoesApp): Promise<FastifyInstance> {
 
   app.get('/health', async () => ({ status: 'ok' }));
 
-  // Página inicial provisória (a F02 a transforma na vitrine).
-  app.get('/', async (req, reply) =>
-    reply.type('text/html; charset=utf-8').send(
-      layout({ titulo: 'Início', usuario: req.usuario, corpo: '<h1>Catraca</h1><p>Ingressos para eventos pequenos.</p>' }),
-    ),
-  );
-
   registrarRotasContas(app, o.pool);
+  registrarRotasVitrine(app, o.pool);
+  registrarRotasOrganizador(app, o.pool);
   // Features seguintes registram suas rotas aqui (ex.: registrarRotasEventos(app, o.pool)).
 
   return app;
