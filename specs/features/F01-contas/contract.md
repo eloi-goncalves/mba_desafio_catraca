@@ -39,7 +39,7 @@ Credenciais da seed: `organizador.a@catraca.local` / `catraca123` · `organizado
 | C-08 | Senha só como hash; sem cadastro de organizador | `password_hash` começa com `scrypt:` e não contém a senha; `GET /cadastro` não tem campo de papel; `POST /cadastro` com `role=organizer&papel=organizer` cria conta `participant` |
 | C-09 | Guardas da área de organizador (R13) | visitante em `/organizador`, `/organizador/eventos` e `/organizador/qualquer` → `303 Location: /entrar`; participante → `403` com "Acesso negado" e sem dado de evento; organizador A → `200` em `/organizador` |
 | C-10 | Portabilidade dos scripts | `git ls-files -s scripts` → `100755` em `up.sh`, `down.sh`, `gates.sh`; `git ls-files --eol` sem `i/crlf` |
-| C-11 | Sem chave real e sem `.env` exigido | `grep -n 'GATEWAY_DELAY_SCALE' compose.yaml` vazio; `docker compose config` não tem variável com valor vindo de `.env`; o banco não publica porta (`docker compose port db 5432` falha) |
+| C-11 | Sem chave real e sem `.env` exigido | `grep -n 'GATEWAY_DELAY_SCALE' compose.yaml` vazio; `docker compose config` não tem variável com valor vindo de `.env`; o banco não publica porta (`docker port` do container `db` não lista nenhuma porta publicada) |
 
 ## Comandos
 
@@ -171,10 +171,10 @@ Esperado: as três linhas começam com `100755`; `0`.
 ```sh
 grep -n 'GATEWAY_DELAY_SCALE' compose.yaml; echo "grep=$?"
 test ! -e .env && echo "sem .env"
-docker compose port db 5432; echo "port=$?"
+docker port "$(docker compose ps -q db)" | wc -l
 ```
 
-Esperado: `grep=1` (nenhuma linha); `sem .env`; `port` ≠ 0 (sem porta publicada).
+Esperado: `grep=1` (nenhuma linha); `sem .env`; `0` (nenhuma porta do banco publicada no host). Obs.: `docker compose port db 5432` não serve como prova: no Compose v2.40 ele responde `:0` com código 0 mesmo sem porta publicada.
 
 Ao final da avaliação: `./scripts/down.sh` e remover `$D`.
 
