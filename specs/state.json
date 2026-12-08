@@ -10,7 +10,7 @@
       "status": "planejada", "branch": "feat/F02-eventos", "pr": null,
       "latestReport": null, "latestVerdict": null },
     { "id": "F03", "name": "Gateway simulado", "wave": 1, "path": "specs/features/F03-gateway",
-      "status": "planejada", "branch": "feat/F03-gateway", "pr": null,
+      "status": "em_implementacao", "branch": "feat/F03-gateway", "pr": null,
       "latestReport": null, "latestVerdict": null },
     { "id": "F04", "name": "Compra e vitrine", "wave": 2, "path": "specs/features/F04-compra",
       "status": "planejada", "branch": "feat/F04-compra", "pr": null,
