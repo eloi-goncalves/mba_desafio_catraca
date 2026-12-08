@@ -1,10 +1,10 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-08T21:36:35Z",
+  "updatedAt": "2026-12-08T21:36:45Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
-      "status": "concluida", "branch": "feat/F01-contas", "pr": null,
+      "status": "concluida", "branch": "feat/F01-contas", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/3",
       "latestReport": "specs/features/F01-contas/reports/20261208T2135Z-27dfc73.md", "latestVerdict": "APROVADO" },
     { "id": "F02", "name": "Eventos", "wave": 1, "path": "specs/features/F02-eventos",
       "status": "planejada", "branch": "feat/F02-eventos", "pr": null,
