@@ -1,0 +1,8 @@
+node_modules
+.git
+specs
+*.md
+coverage
+dist
+.env
+.env.*
