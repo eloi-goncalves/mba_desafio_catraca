@@ -72,7 +72,7 @@ registrarRespostaDoGateway(): void   // chama aoResponder(...) com o UPDATE cond
 | `POST /eventos/:id/comprar` | `cartao` | visitante: `303 Location: /entrar` (sem criar); organizador: `403`; participante: sucesso `303 Location: /meus-ingressos`; cartão inválido `422` com `<p class="erro">Cartão inválido: informe os 16 dígitos</p>`; evento rascunho/cancelado/inexistente `404`; sem vaga `409` com `<p class="esgotado">Ingressos esgotados</p>` |
 | `GET /meus-ingressos` | — | `exigeParticipante`; `200` com uma linha por ingresso **do usuário da sessão**, numa única linha de HTML cada: `<tr class="ingresso" data-evento="{eventId}" data-status="{valor}"><td class="evento">{nome}</td><td class="status">{rótulo}</td><td class="codigo">{código}</td></tr>`, ordenadas por `created_at` (mais antigo primeiro) |
 
-A checagem de lotação na edição (`POST /organizador/eventos/:id/editar`, rota da F02) passa a responder `422` com `<ul class="erros"><li>A lotação não pode ser menor que as vagas ocupadas (N)</li></ul>`.
+A checagem de lotação na edição (`POST /organizador/eventos/:id/editar`, rota da F02) passa a responder `422` com `<ul class="erros"><li class="erro">A lotação não pode ser menor que as vagas ocupadas (N)</li></ul>`.
 
 ## Interfaces consumidas
 
