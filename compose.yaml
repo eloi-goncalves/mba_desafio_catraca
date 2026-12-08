@@ -1,0 +1,45 @@
+# Produto: ./scripts/up.sh sobe, ./scripts/down.sh derruba.
+# Todos os valores abaixo são de desenvolvimento (documentados no README.md); nenhum .env é necessário.
+name: catraca
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+      TZ: America/Sao_Paulo
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      target: runtime
+    init: true
+    ports:
+      - "${CATRACA_PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      SESSION_SECRET: catraca-dev-session-secret-nao-e-segredo
+      PARTNER_API_KEY: catraca-parceiro-dev
+      TZ: America/Sao_Paulo
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+      start_period: 5s
+
+volumes:
+  dbdata:

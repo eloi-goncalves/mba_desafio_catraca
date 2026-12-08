@@ -1,0 +1,33 @@
+# Gates: lint, tipos e testes num projeto separado (./scripts/gates.sh passa -p <projeto>-gates).
+# Banco efêmero em tmpfs; nenhuma porta publicada.
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+      TZ: America/Sao_Paulo
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  test:
+    build:
+      context: .
+      target: dev
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      SESSION_SECRET: gates
+      PARTNER_API_KEY: catraca-parceiro-dev
+      TZ: America/Sao_Paulo
+      # Só os gates encurtam os atrasos do gateway simulado; o modo padrão não define esta variável.
+      GATEWAY_DELAY_SCALE: "0.01"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-c", "npm run lint && npm run typecheck && npm test"]
