@@ -7,6 +7,7 @@ import { ehAreaOrganizador, exigeOrganizador } from './contas/guardas.ts';
 import { registrarRotasContas } from './contas/rotas.ts';
 import { carregarUsuario } from './contas/sessao.ts';
 import { registrarRotasOrganizador } from './eventos/rotas-organizador.ts';
+import { registrarRotasVitrine } from './eventos/rotas-vitrine.ts';
 
 export interface OpcoesApp {
   pool: Pool;
@@ -32,6 +33,7 @@ export async function construirApp(o: OpcoesApp): Promise<FastifyInstance> {
   app.get('/health', async () => ({ status: 'ok' }));
 
   registrarRotasContas(app, o.pool);
+  registrarRotasVitrine(app, o.pool);
   registrarRotasOrganizador(app, o.pool);
   // Features seguintes registram suas rotas aqui (ex.: registrarRotasEventos(app, o.pool)).
 
