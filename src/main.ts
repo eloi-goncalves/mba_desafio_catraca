@@ -1,10 +1,11 @@
 import { construirApp } from './app.ts';
 import { lerConfig } from './config.ts';
 import { criarPool } from './db.ts';
+import { iniciarGateway } from './gateway/worker.ts';
 import { migrar } from './migrar.ts';
 import { seed } from './seed.ts';
 
-// Entrypoint: migrar → seed → (iniciar o worker do gateway, F03) → escutar.
+// Entrypoint: migrar → seed → app → worker do gateway (F03) → escutar.
 // /health só responde depois disso, então `up.sh --wait` só retorna com a seed carregada.
 const config = lerConfig();
 const pool = criarPool(config.databaseUrl);
@@ -14,9 +15,9 @@ console.log(`migrações aplicadas: ${aplicadas.length ? aplicadas.join(', ') : 
 await seed(pool);
 console.log('seed ok');
 
-// Gancho da F03: iniciar o gateway simulado aqui e pará-lo no encerramento.
-
 const app = await construirApp({ pool, sessionSecret: config.sessionSecret, logger: true });
+// F03: worker do gateway simulado (log de início com modo e escala); parado no encerramento.
+const gateway = iniciarGateway({ pool, log: app.log, escala: config.gatewayDelayScale, intervaloMs: config.gatewayPollMs });
 await app.listen({ host: '0.0.0.0', port: config.port });
 
 let encerrando = false;
@@ -25,6 +26,7 @@ async function encerrar(sinal: string): Promise<void> {
   encerrando = true;
   app.log.info(`${sinal} recebido, encerrando`);
   await app.close();
+  await gateway.parar();
   await pool.end();
   process.exit(0);
 }
