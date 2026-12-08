@@ -1,0 +1,31 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-08T19:07:33Z",
+  "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
+  "features": [
+    { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
+      "status": "planejada", "branch": "feat/F01-contas", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F02", "name": "Eventos", "wave": 1, "path": "specs/features/F02-eventos",
+      "status": "planejada", "branch": "feat/F02-eventos", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F03", "name": "Gateway simulado", "wave": 1, "path": "specs/features/F03-gateway",
+      "status": "planejada", "branch": "feat/F03-gateway", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F04", "name": "Compra e vitrine", "wave": 2, "path": "specs/features/F04-compra",
+      "status": "planejada", "branch": "feat/F04-compra", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F05", "name": "API de parceiros", "wave": 3, "path": "specs/features/F05-api-parceiros",
+      "status": "planejada", "branch": "feat/F05-api-parceiros", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F06", "name": "Check-in", "wave": 4, "path": "specs/features/F06-checkin",
+      "status": "planejada", "branch": "feat/F06-checkin", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F07", "name": "Painel", "wave": 4, "path": "specs/features/F07-painel",
+      "status": "planejada", "branch": "feat/F07-painel", "pr": null,
+      "latestReport": null, "latestVerdict": null },
+    { "id": "F08", "name": "Cancelamento", "wave": 5, "path": "specs/features/F08-cancelamento",
+      "status": "planejada", "branch": "feat/F08-cancelamento", "pr": null,
+      "latestReport": null, "latestVerdict": null }
+  ]
+}
