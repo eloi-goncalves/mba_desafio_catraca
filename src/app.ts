@@ -6,6 +6,7 @@ import type { Pool } from './db.ts';
 import { ehAreaOrganizador, exigeOrganizador } from './contas/guardas.ts';
 import { registrarRotasCancelamento } from './cancelamento/rotas.ts';
 import { registrarRotasContas } from './contas/rotas.ts';
+import { registrarRotasCheckin } from './checkin/rotas.ts';
 import { carregarUsuario } from './contas/sessao.ts';
 import { registrarValidacaoDeLotacao } from './compra/lotacao.ts';
 import { registrarRespostaDoGateway } from './compra/resposta-gateway.ts';
@@ -43,6 +44,7 @@ export async function construirApp(o: OpcoesApp): Promise<FastifyInstance> {
   registrarRotasVitrine(app, o.pool);
   registrarRotasOrganizador(app, o.pool);
   registrarRotasCompra(app, o.pool);
+  registrarRotasCheckin(app, o.pool);
   // F04: resposta do gateway aplicada só a ingresso pendente; lotação nunca abaixo das ocupadas.
   registrarRespostaDoGateway();
   registrarValidacaoDeLotacao();
