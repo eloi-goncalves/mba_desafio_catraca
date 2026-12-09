@@ -13,7 +13,7 @@ A Catraca é um MVP de venda de ingressos para eventos pequenos: vitrine, compra
 | `./scripts/up.sh` | sobe tudo a partir de um clone limpo (build, migrações, seed) em `http://localhost:${CATRACA_PORT:-8080}` | disponível |
 | `./scripts/down.sh` | derruba tudo o que a subida iniciou (sem apagar dados; a seed roda de novo sem erro) | disponível |
 | `./scripts/gates.sh` | roda os gates: lint, checagem de tipos e testes automatizados, num projeto Docker separado | disponível |
-| `./scripts/burst.sh <eventId> [n]` | dispara `n` (padrão 30) compras simultâneas pela API de parceiros e conta os status HTTP | a partir da F05 |
+| `./scripts/burst.sh <eventId> [n]` | dispara `n` (padrão 30) compras simultâneas pela API de parceiros e conta os status HTTP | disponível |
 
 Os comandos rodam com `sh` em Linux ou macOS com Docker, Git e Node.js LTS; nada além disso no host (sem `make`). Variáveis aceitas:
 

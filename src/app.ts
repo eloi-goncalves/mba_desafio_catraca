@@ -11,10 +11,13 @@ import { registrarRespostaDoGateway } from './compra/resposta-gateway.ts';
 import { registrarRotasCompra } from './compra/rotas.ts';
 import { registrarRotasOrganizador } from './eventos/rotas-organizador.ts';
 import { registrarRotasVitrine } from './eventos/rotas-vitrine.ts';
+import { rotasParceiros } from './parceiros/plugin.ts';
 
 export interface OpcoesApp {
   pool: Pool;
   sessionSecret?: string;
+  /** Chave da API de parceiros; padrão: PARTNER_API_KEY do ambiente. */
+  partnerApiKey?: string;
   logger?: boolean;
 }
 
@@ -42,6 +45,12 @@ export async function construirApp(o: OpcoesApp): Promise<FastifyInstance> {
   // F04: resposta do gateway aplicada só a ingresso pendente; lotação nunca abaixo das ocupadas.
   registrarRespostaDoGateway();
   registrarValidacaoDeLotacao();
+  // F05: API de parceiros (plugin encapsulado: chave no onRequest, erros de corpo → 422).
+  await app.register(rotasParceiros, {
+    prefix: '/api/partner',
+    pool: o.pool,
+    chave: o.partnerApiKey ?? lerConfig().partnerApiKey,
+  });
   // Features seguintes registram suas rotas aqui (ex.: registrarRotasEventos(app, o.pool)).
 
   return app;

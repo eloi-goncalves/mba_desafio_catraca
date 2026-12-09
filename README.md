@@ -10,6 +10,7 @@ Requisitos no host: Docker (com Compose v2), Git e Node.js LTS. Nada mais é ins
 ./scripts/up.sh      # build da imagem, migrações, seed; retorna com o produto saudável
 ./scripts/down.sh    # derruba tudo o que a subida iniciou (os dados do banco persistem)
 ./scripts/gates.sh   # lint (eslint), tipos (tsc --noEmit) e testes (node --test) num projeto Docker separado
+./scripts/burst.sh <eventId> [n]   # n (padrão 30) compras simultâneas pela API de parceiros; conta os status HTTP
 ```
 
 - Endereço: `http://localhost:8080` (produto e API de parceiros no mesmo endereço). `GET /health` → `{"status":"ok"}`.
@@ -26,4 +27,4 @@ Criadas pela seed (idempotente: roda a cada subida sem duplicar). Não são segr
 | Organizador B | `organizador.b@catraca.local` | `catraca123` |
 | Participante | `participante@catraca.local` | `catraca123` |
 
-Chave de desenvolvimento da API de parceiros: `catraca-parceiro-dev`. Novos participantes se cadastram em `/cadastro`; organizadores existem só pela seed.
+Chave de desenvolvimento da API de parceiros: `catraca-parceiro-dev` (cabeçalho `X-Api-Key`; rotas em `/api/partner/*`, ex.: `curl -s -H "X-Api-Key: catraca-parceiro-dev" http://localhost:8080/api/partner/events`). Novos participantes se cadastram em `/cadastro`; organizadores existem só pela seed.
