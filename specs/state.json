@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-09T20:50:58Z",
+  "updatedAt": "2026-12-09T20:51:08Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
@@ -19,8 +19,8 @@
       "status": "concluida", "branch": "feat/F05-api-parceiros", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/7",
       "latestReport": "specs/features/F05-api-parceiros/reports/20261209T1048Z-d87172a.md", "latestVerdict": "APROVADO" },
     { "id": "F06", "name": "Check-in", "wave": 4, "path": "specs/features/F06-checkin",
-      "status": "planejada", "branch": "feat/F06-checkin", "pr": null,
-      "latestReport": null, "latestVerdict": null },
+      "status": "concluida", "branch": "feat/F06-checkin", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/8",
+      "latestReport": "specs/features/F06-checkin/reports/20261209T2045Z-0ff34a9.md", "latestVerdict": "APROVADO" },
     { "id": "F07", "name": "Painel", "wave": 4, "path": "specs/features/F07-painel",
       "status": "concluida", "branch": "feat/F07-painel", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/9",
       "latestReport": "specs/features/F07-painel/reports/20261209T2045Z-0fbbfc9.md", "latestVerdict": "APROVADO" },
