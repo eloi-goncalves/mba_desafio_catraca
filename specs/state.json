@@ -25,7 +25,7 @@
       "status": "concluida", "branch": "feat/F07-painel", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/9",
       "latestReport": "specs/features/F07-painel/reports/20261209T2045Z-0fbbfc9.md", "latestVerdict": "APROVADO" },
     { "id": "F08", "name": "Cancelamento", "wave": 5, "path": "specs/features/F08-cancelamento",
-      "status": "em_implementacao", "branch": "feat/F08-cancelamento", "pr": null,
+      "status": "em_avaliacao", "branch": "feat/F08-cancelamento", "pr": null,
       "latestReport": null, "latestVerdict": null }
   ]
 }
