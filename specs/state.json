@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-09T10:50:17Z",
+  "updatedAt": "2026-12-09T19:51:34Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
@@ -25,7 +25,7 @@
       "status": "planejada", "branch": "feat/F07-painel", "pr": null,
       "latestReport": null, "latestVerdict": null },
     { "id": "F08", "name": "Cancelamento", "wave": 5, "path": "specs/features/F08-cancelamento",
-      "status": "planejada", "branch": "feat/F08-cancelamento", "pr": null,
+      "status": "em_implementacao", "branch": "feat/F08-cancelamento", "pr": null,
       "latestReport": null, "latestVerdict": null }
   ]
 }
