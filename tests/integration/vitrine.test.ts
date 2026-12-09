@@ -52,7 +52,7 @@ test('vitrine: publicado na lista com nome, data, local e preço; detalhe 200', 
   for (const s of ['15/03/2030 20:00', 'Bar da Vitrine', 'R$ 100,00']) assert.ok(bloco.includes(s), s);
   const det = await app.inject({ method: 'GET', url: `/eventos/${id}` });
   assert.equal(det.statusCode, 200);
-  for (const s of [`<h1>${nome}</h1>`, '15/03/2030 20:00', 'Bar da Vitrine', 'R$ 100,00', '<section id="compra"></section>']) {
+  for (const s of [`<h1>${nome}</h1>`, '15/03/2030 20:00', 'Bar da Vitrine', 'R$ 100,00', '<section id="compra">']) {
     assert.ok(det.body.includes(s), s);
   }
 });

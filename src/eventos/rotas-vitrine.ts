@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { renderCompra } from '../compra/rotas.ts';
 import type { Pool } from '../db.ts';
 import { esc, formatarDataHora, formatarReais } from '../html.ts';
 import { eventoPublicado, eventosPublicados } from './repo.ts';
@@ -29,6 +30,8 @@ export function registrarRotasVitrine(app: FastifyInstance, pool: Pool): void {
 <dt>Local</dt><dd>${esc(e.venue)}</dd>
 <dt>Preço</dt><dd>${esc(formatarReais(e.priceCents))}</dd>
 </dl>
-<section id="compra"></section>`);
+<section id="compra">
+${await renderCompra(pool, e.id)}
+</section>`);
   });
 }
