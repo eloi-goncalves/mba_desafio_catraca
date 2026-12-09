@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-09T10:50:08Z",
+  "updatedAt": "2026-12-09T10:50:17Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
@@ -16,7 +16,7 @@
       "status": "concluida", "branch": "feat/F04-compra", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/6",
       "latestReport": "specs/features/F04-compra/reports/20261209T1037Z-c54664a.md", "latestVerdict": "APROVADO" },
     { "id": "F05", "name": "API de parceiros", "wave": 3, "path": "specs/features/F05-api-parceiros",
-      "status": "concluida", "branch": "feat/F05-api-parceiros", "pr": null,
+      "status": "concluida", "branch": "feat/F05-api-parceiros", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/7",
       "latestReport": "specs/features/F05-api-parceiros/reports/20261209T1048Z-d87172a.md", "latestVerdict": "APROVADO" },
     { "id": "F06", "name": "Check-in", "wave": 4, "path": "specs/features/F06-checkin",
       "status": "planejada", "branch": "feat/F06-checkin", "pr": null,
