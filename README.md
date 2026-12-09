@@ -50,6 +50,11 @@ PRs da wave paralela W1 (F02 ∥ F03, implementadas ao mesmo tempo em branches/w
 - F02 Eventos: https://github.com/eloi-goncalves/mba_desafio_catraca/pull/5
 - F03 Gateway simulado: https://github.com/eloi-goncalves/mba_desafio_catraca/pull/4
 
+PRs da wave paralela W4 (F06 ∥ F07, também implementadas ao mesmo tempo):
+
+- F06 Check-in: https://github.com/eloi-goncalves/mba_desafio_catraca/pull/8
+- F07 Painel: https://github.com/eloi-goncalves/mba_desafio_catraca/pull/9
+
 ## Decisões
 
 - **Stack:** Node.js 24 + TypeScript executado direto pelo Node (type stripping, sem build), Fastify com HTML renderizado no servidor e PostgreSQL 17, tudo em Docker Compose. Motivo: o avaliador só tem Docker, Git e Node; um único runtime, sem front-end separado, e um banco com transações e travas de linha reais para R07.
