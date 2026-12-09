@@ -4,6 +4,7 @@ import Fastify, { type FastifyInstance } from 'fastify';
 import { lerConfig } from './config.ts';
 import type { Pool } from './db.ts';
 import { ehAreaOrganizador, exigeOrganizador } from './contas/guardas.ts';
+import { registrarRotasCancelamento } from './cancelamento/rotas.ts';
 import { registrarRotasContas } from './contas/rotas.ts';
 import { registrarRotasCheckin } from './checkin/rotas.ts';
 import { carregarUsuario } from './contas/sessao.ts';
@@ -53,6 +54,8 @@ export async function construirApp(o: OpcoesApp): Promise<FastifyInstance> {
     pool: o.pool,
     chave: o.partnerApiKey ?? lerConfig().partnerApiKey,
   });
+  // F08: cancelamento do evento (R11).
+  registrarRotasCancelamento(app, o.pool);
   // Features seguintes registram suas rotas aqui (ex.: registrarRotasEventos(app, o.pool)).
 
   return app;

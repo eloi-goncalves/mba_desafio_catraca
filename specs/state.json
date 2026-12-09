@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-09T20:51:08Z",
+  "updatedAt": "2026-12-09T21:05:11Z",
   "statusLegend": ["planejada", "em_implementacao", "em_avaliacao", "reprovada", "concluida"],
   "features": [
     { "id": "F01", "name": "Fundação e contas", "wave": 0, "path": "specs/features/F01-contas",
@@ -25,7 +25,7 @@
       "status": "concluida", "branch": "feat/F07-painel", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/9",
       "latestReport": "specs/features/F07-painel/reports/20261209T2045Z-0fbbfc9.md", "latestVerdict": "APROVADO" },
     { "id": "F08", "name": "Cancelamento", "wave": 5, "path": "specs/features/F08-cancelamento",
-      "status": "planejada", "branch": "feat/F08-cancelamento", "pr": null,
-      "latestReport": null, "latestVerdict": null }
+      "status": "concluida", "branch": "feat/F08-cancelamento", "pr": "https://github.com/eloi-goncalves/mba_desafio_catraca/pull/10",
+      "latestReport": "specs/features/F08-cancelamento/reports/20261209T2104Z-24aba62.md", "latestVerdict": "APROVADO" }
   ]
 }
