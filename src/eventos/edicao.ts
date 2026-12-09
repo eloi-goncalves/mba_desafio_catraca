@@ -7,6 +7,9 @@ export type ValidacaoDeEdicao = (tx: PoolClient, atual: Evento, novos: DadosEven
 
 export type ResultadoEdicao = { ok: true } | { ok: false; status: 404 | 409 | 422; erros: string[] };
 
+/** Mensagem de edição ou publicação recusada por evento cancelado (R11). */
+export const EVENTO_CANCELADO = 'Evento cancelado não pode ser alterado';
+
 const validacoes: ValidacaoDeEdicao[] = [];
 
 /** Ponto de extensão: a F04 registra aqui a checagem de lotação × vagas ocupadas (R03). */
@@ -37,6 +40,8 @@ export async function editarEvento(
     );
     if (rows.length === 0) return { ok: false, status: 404, erros: [] };
     const atual = paraEvento(rows[0]);
+    // R11: cancelado é irreversível; checado com a trava, vale mesmo em corrida com o cancelamento.
+    if (atual.status === 'cancelled') return { ok: false, status: 409, erros: [EVENTO_CANCELADO] };
     const erros: string[] = [];
     for (const v of validacoes) {
       const erro = await v(tx, atual, dados);

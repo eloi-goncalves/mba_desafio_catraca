@@ -1,9 +1,9 @@
-import type { FastifyInstance, FastifyRequest } from 'fastify';
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { exigeOrganizador } from '../contas/guardas.ts';
 import type { Usuario } from '../contas/tipos.ts';
 import type { Pool } from '../db.ts';
 import { esc } from '../html.ts';
-import { editarEvento } from './edicao.ts';
+import { EVENTO_CANCELADO, editarEvento } from './edicao.ts';
 import { criarEvento, eventoDoOrganizador, eventosDoOrganizador, publicarEvento } from './repo.ts';
 import { rotuloEvento } from './tipos.ts';
 import { validarFormularioEvento } from './validacao.ts';
@@ -23,6 +23,13 @@ function paginaNovo(valores: ValoresFormulario, erros?: string[]): string {
 ${renderErros(erros)}
 ${renderFormularioEvento('/organizador/eventos/novo', valores, 'Criar rascunho')}
 <p><a href="/organizador/eventos">Voltar para Meus eventos</a></p>`;
+}
+
+/** 409 para edição ou publicação de evento cancelado (R11), sem efeito. */
+function paginaCancelado(req: FastifyRequest, reply: FastifyReply, id: string): FastifyReply {
+  return pagina(req, reply, 409, 'Evento cancelado',
+    `<h1>Não foi possível alterar</h1><p class="erro">${EVENTO_CANCELADO}</p>
+<p><a href="/organizador/eventos/${esc(id)}">Voltar para o evento</a></p>`);
 }
 
 /**
@@ -65,6 +72,7 @@ export function registrarRotasOrganizador(app: FastifyInstance, pool: Pool): voi
     const evento = await eventoDoOrganizador(pool, req.params.id, dono(req).id);
     if (!evento) return naoEncontrado(req, reply);
     const corpo = corpoDe(req);
+    if (evento.status === 'cancelled') return paginaCancelado(req, reply, evento.id);
     const { dados, erros } = validarFormularioEvento(corpo);
     const r = dados ? await editarEvento(pool, evento.id, dono(req).id, dados) : ({ ok: false, status: 422, erros } as const);
     if (r.ok) return reply.redirect(`/organizador/eventos/${evento.id}`, 303);
@@ -77,6 +85,8 @@ export function registrarRotasOrganizador(app: FastifyInstance, pool: Pool): voi
     const r = await publicarEvento(pool, req.params.id, dono(req).id);
     if (r === 'nao_encontrado') return naoEncontrado(req, reply);
     if (r === 'conflito') {
+      const evento = await eventoDoOrganizador(pool, req.params.id, dono(req).id);
+      if (evento?.status === 'cancelled') return paginaCancelado(req, reply, evento.id);
       return pagina(req, reply, 409, 'Publicar evento',
         `<h1>Não foi possível publicar</h1><p class="erro">Só evento em rascunho pode ser publicado</p>
 <p><a href="/organizador/eventos/${esc(req.params.id)}">Voltar para o evento</a></p>`);

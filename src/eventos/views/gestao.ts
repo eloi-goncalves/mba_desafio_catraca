@@ -1,3 +1,4 @@
+import { renderCancelamento } from '../../cancelamento/rotas.ts';
 import { esc, formatarDataHora, formatarReais } from '../../html.ts';
 import { rotuloEvento } from '../tipos.ts';
 import { renderCheckin } from './_checkin.ts';
@@ -20,6 +21,12 @@ export async function renderGestao(
     e.status === 'draft'
       ? `<form method="post" action="${esc(base)}/publicar"><button type="submit">Publicar</button></form>`
       : '';
+  // Evento cancelado não oferece edição nem publicação (R11).
+  const editar =
+    e.status === 'cancelled'
+      ? ''
+      : `<h2>Editar</h2>
+${renderFormularioEvento(`${base}/editar`, ctx.valores ?? valoresDoEvento(e), 'Salvar')}`;
   return `${renderErros(ctx.erros)}
 <h1>${esc(e.name)}</h1>
 <dl class="evento">
@@ -29,10 +36,9 @@ export async function renderGestao(
 <dt>Preço</dt><dd>${esc(formatarReais(e.priceCents))}</dd>
 <dt>Status</dt><dd data-status="${e.status}">${rotuloEvento(e.status)}</dd>
 </dl>
-<h2>Editar</h2>
-${renderFormularioEvento(`${base}/editar`, ctx.valores ?? valoresDoEvento(e), 'Salvar')}
+${editar}
 ${publicar}
-<section id="cancelamento"></section>
+<section id="cancelamento">${renderCancelamento(ctx)}</section>
 <section id="checkin">${await renderCheckin(ctx)}</section>
 <section id="painel">${await renderPainel(ctx)}</section>`;
 }
