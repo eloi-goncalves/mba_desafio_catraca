@@ -18,12 +18,14 @@ export async function cancelarEvento(pool: Pool, eventId: string, organizerId: s
     if (!rows[0]) return 'nao_encontrado';
     if (rows[0].status !== 'published') return 'nao_publicado';
     await tx.query("UPDATE events SET status = 'cancelled', updated_at = now() WHERE id = $1", [eventId]);
+    // Um único UPDATE: se o worker do gateway confirmar um ingresso enquanto esperamos a trava da
+    // linha, o Postgres reavalia a linha na versão nova e o CASE vê `confirmed` → `refunded`. Com dois
+    // UPDATEs separados, uma confirmação entre eles escaparia dos dois.
     await tx.query(
-      "UPDATE tickets SET status = 'refunded', updated_at = clock_timestamp() WHERE event_id = $1 AND status = 'confirmed'",
-      [eventId],
-    );
-    await tx.query(
-      "UPDATE tickets SET status = 'cancelled', updated_at = clock_timestamp() WHERE event_id = $1 AND status = 'pending'",
+      `UPDATE tickets
+       SET status = CASE WHEN status = 'confirmed' THEN 'refunded' ELSE 'cancelled' END,
+           updated_at = clock_timestamp()
+       WHERE event_id = $1 AND status IN ('pending', 'confirmed')`,
       [eventId],
     );
     return 'cancelado';
