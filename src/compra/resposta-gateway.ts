@@ -13,6 +13,10 @@ export function registrarRespostaDoGateway(): void {
   if (registrado) return;
   registrado = true;
   aoResponder(async (ticketId, resultado, tx) => {
+    // Trava compartilhada na linha do evento antes da do ingresso: mesma ordem (evento → ingresso) do
+    // cancelamento e do check-in. Sem ela, o lote do worker (vários ingressos numa transação) e o
+    // UPDATE em massa do cancelamento travavam ingressos em ordens diferentes e entravam em deadlock.
+    await tx.query('SELECT 1 FROM events e JOIN tickets t ON t.event_id = e.id WHERE t.id = $1 FOR SHARE OF e', [ticketId]);
     await tx.query(
       "UPDATE tickets SET status = $2, updated_at = clock_timestamp() WHERE id = $1 AND status = 'pending'",
       [ticketId, NOVO_STATUS[resultado]],
